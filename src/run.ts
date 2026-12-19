@@ -14,7 +14,7 @@ import { countBySeverity, hasErrors } from "./issue.ts";
 import type { Resume } from "./normalize.ts";
 import { normalizeResume } from "./normalize.ts";
 import { ParseError, parseResumeSource } from "./parser.ts";
-import { renderHtml, renderJson, renderMarkdown } from "./render.ts";
+import { renderHtml, renderJson, renderMarkdown, renderText } from "./render.ts";
 import { SAMPLE_RESUME } from "./sample.ts";
 import { formatScore, scoreResume } from "./score.ts";
 import { validateResume } from "./validate.ts";
@@ -76,12 +76,14 @@ function runBuild(command: Extract<Command, { kind: "build" }>, io: CliIo): numb
 
   const html = renderHtml(resume, { theme: command.theme, accent: command.accent });
   const markdown = renderMarkdown(resume);
+  const text = renderText(resume);
   const json = renderJson(resume);
 
   try {
     io.mkdir(command.out);
     io.writeFile(join(command.out, "index.html"), html);
     io.writeFile(join(command.out, "resume.md"), markdown);
+    io.writeFile(join(command.out, "resume.txt"), text);
     io.writeFile(join(command.out, "resume.json"), json);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
@@ -92,6 +94,7 @@ function runBuild(command: Extract<Command, { kind: "build" }>, io: CliIo): numb
     [
       `Wrote ${join(command.out, "index.html")}`,
       `Wrote ${join(command.out, "resume.md")}`,
+      `Wrote ${join(command.out, "resume.txt")}`,
       `Wrote ${join(command.out, "resume.json")}`,
       "",
     ].join("\n"),

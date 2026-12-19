@@ -28,7 +28,7 @@ Usage:
   resumeforge --version
 
 Commands:
-  build   Render index.html (print-ready A4), resume.md and resume.json
+  build   Render index.html (print-ready A4), resume.md, resume.txt and resume.json
   check   Validate fields, dates, links and ATS-hostile constructs
   score   Explain ATS readiness check by check
 

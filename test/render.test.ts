@@ -8,7 +8,7 @@ import { escapeHtml, safeUrl } from "../src/escape.ts";
 import type { Resume } from "../src/normalize.ts";
 import { normalizeResume } from "../src/normalize.ts";
 import { parseResumeSource } from "../src/parser.ts";
-import { renderHtml, renderJson, renderMarkdown } from "../src/render.ts";
+import { renderHtml, renderJson, renderMarkdown, renderText } from "../src/render.ts";
 import { normalizeAccent, themeCss } from "../src/themes.ts";
 
 function fixture(name: string): string {
@@ -56,6 +56,21 @@ test("escapes the title element", () => {
   const html = renderHtml(resume, { theme: "classic", accent: "#000000" });
   assert.ok(!html.includes("</title><script>"));
   assert.ok(html.includes("&lt;/title&gt;"));
+});
+
+test("renders a plain-text resume for ATS forms", () => {
+  const text = renderText(complete());
+  assert.match(text, /^Ada Example\nPlatform Engineer\n/);
+  assert.match(text, /ada@example\.com \| \+1 555 0100 \| Berlin, Germany \| ada\.example/);
+  assert.match(
+    text,
+    /\n\nSUMMARY\nPlatform engineer focused on reliable delivery\. Likes small tools and boring infrastructure\.\n/,
+  );
+  assert.match(text, /\n\nEXPERIENCE\nSenior Engineer - Acme \| Remote \| Feb 2021 - Present\n- Cut deploy time/);
+  assert.match(text, /\n\nEDUCATION\nMSc, Computer Science - Example University \| Sep 2014 - Jun 2016\n/);
+  assert.match(text, /\n\nPROJECTS\ntiny-queue \(https:\/\/github\.com\/ada\/tiny-queue\)\nA small job queue\.\n- Scaled/);
+  assert.match(text, /\n\nSKILLS\nLanguages: TypeScript, Go\nTools: Docker, Postgres\n$/);
+  assert.ok(!/[<>#*_]/.test(text), "plain text should carry no markup");
 });
 
 test("safeUrl allows http, https and mailto but rejects javascript and data", () => {

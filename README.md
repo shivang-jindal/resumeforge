@@ -32,7 +32,7 @@ node src/cli.ts --help
 node src/cli.ts --sample          # writes resume.yml
 node src/cli.ts check resume.yml  # validate
 node src/cli.ts score resume.yml  # ATS-readiness feedback
-node src/cli.ts build resume.yml  # writes out/index.html, out/resume.md, out/resume.json
+node src/cli.ts build resume.yml  # writes out/index.html, out/resume.md, out/resume.txt, out/resume.json
 ```
 
 Open `out/index.html` in a browser and print it to PDF (A4). The page contains
@@ -49,9 +49,10 @@ resumeforge --help
 resumeforge --version
 ```
 
-- `build` renders `index.html`, `resume.md` and `resume.json` into `--out`
-  (default `out`). `--theme` picks the stylesheet, `--accent` sets the accent
-  colour (3 or 6 hex digits).
+- `build` renders `index.html`, `resume.md`, `resume.txt` and `resume.json` into `--out`
+  (default `out`). `resume.txt` is a markup-free plain-text version for ATS forms
+  that only accept pasted text. `--theme` picks the stylesheet, `--accent` sets the
+  accent colour (3 or 6 hex digits).
 - `check` validates the file and prints errors and warnings. Exit code 1 when
   there are errors, 0 otherwise.
 - `score` prints an explained ATS-readiness score. It always exits 0 unless the
@@ -204,7 +205,7 @@ way a resume becomes unreadable to an ATS.
 - One resume per file, single column, no photo and no cover letters.
 - The YAML parser is a documented subset, not full YAML.
 - The score is a heuristic based on visible text, not a vendor-specific ATS.
-- Markdown output is a convenience export, not a lossless round-trip.
+- Markdown and plain-text output are convenience exports, not lossless round-trips.
 
 ## Project layout
 

@@ -51,13 +51,13 @@ test("--help prints usage and exits 0", () => {
   rmSync(root, { recursive: true, force: true });
 });
 
-test("build writes index.html, resume.md and resume.json", (t) => {
+test("build writes index.html, resume.md, resume.txt and resume.json", (t) => {
   const root = tempRoot(t);
   writeFileSync(join(root, "resume.yml"), fixture("complete.yml"));
   const { io, stdout } = capture(root);
   assert.equal(main(["build", "resume.yml"], io), 0);
   assert.match(stdout(), /Wrote out[\\/]index\.html/);
-  for (const name of ["index.html", "resume.md", "resume.json"]) {
+  for (const name of ["index.html", "resume.md", "resume.txt", "resume.json"]) {
     assert.ok(existsSync(join(root, "out", name)), `${name} is missing`);
   }
   const html = readFileSync(join(root, "out", "index.html"), "utf8");

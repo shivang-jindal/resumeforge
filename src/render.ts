@@ -268,3 +268,62 @@ export function renderMarkdown(resume: Resume): string {
 export function renderJson(resume: Resume): string {
   return `${JSON.stringify(resume, null, 2)}\n`;
 }
+
+/**
+ * Plain text for ATS forms that only accept a pasted resume: no markup, one
+ * entry per line, section titles in capitals.
+ */
+export function renderText(resume: Resume): string {
+  const blocks: string[] = [];
+
+  const header = [oneLine(resume.name === "" ? "Resume" : resume.name)];
+  if (resume.headline !== "") header.push(oneLine(resume.headline));
+  const contact: string[] = [];
+  if (resume.contact.email !== "") contact.push(oneLine(resume.contact.email));
+  if (resume.contact.phone !== "") contact.push(oneLine(resume.contact.phone));
+  if (resume.contact.location !== "") contact.push(oneLine(resume.contact.location));
+  if (resume.contact.website !== "") contact.push(oneLine(displayUrl(resume.contact.website)));
+  for (const link of resume.links) {
+    contact.push(link.label !== "" ? `${oneLine(link.label)}: ${oneLine(link.url)}` : oneLine(link.url));
+  }
+  if (contact.length > 0) header.push(contact.join(" | "));
+  blocks.push(header.join("\n"));
+
+  if (resume.summary !== "") blocks.push(`SUMMARY\n${oneLine(resume.summary)}`);
+
+  const experience: string[] = [];
+  for (const job of resume.experience) {
+    const title = [job.role, job.company].filter((part) => part !== "").map(oneLine).join(" - ") || "Experience";
+    const meta = [job.location, formatDateRange(job.start, job.end)].filter((part) => part !== "").join(" | ");
+    experience.push(`${title}${meta === "" ? "" : ` | ${meta}`}`);
+    for (const bullet of job.bullets) experience.push(`- ${oneLine(bullet)}`);
+  }
+  if (experience.length > 0) blocks.push(`EXPERIENCE\n${experience.join("\n")}`);
+
+  const education: string[] = [];
+  for (const entry of resume.education) {
+    const degree = [entry.degree, entry.field].filter((part) => part !== "").join(", ");
+    const title = [degree, entry.institution].filter((part) => part !== "").map(oneLine).join(" - ") || "Education";
+    const dates = formatDateRange(entry.start, entry.end);
+    education.push(`${title}${dates === "" ? "" : ` | ${dates}`}`);
+    for (const detail of entry.details) education.push(`- ${oneLine(detail)}`);
+  }
+  if (education.length > 0) blocks.push(`EDUCATION\n${education.join("\n")}`);
+
+  const projects: string[] = [];
+  for (const project of resume.projects) {
+    const name = oneLine(project.name === "" ? "Project" : project.name);
+    projects.push(project.url === "" ? name : `${name} (${oneLine(project.url)})`);
+    if (project.description !== "") projects.push(oneLine(project.description));
+    for (const bullet of project.bullets) projects.push(`- ${oneLine(bullet)}`);
+  }
+  if (projects.length > 0) blocks.push(`PROJECTS\n${projects.join("\n")}`);
+
+  const skills = resume.skills.map((group) => {
+    const items = group.items.map(oneLine).join(", ");
+    return group.category === "" ? items : `${oneLine(group.category)}: ${items}`;
+  });
+  if (skills.length > 0) blocks.push(`SKILLS\n${skills.join("\n")}`);
+
+  return `${blocks.join("\n\n")}\n`;
+}
