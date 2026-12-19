@@ -1,0 +1,44 @@
+name: Ada Example
+headline: Platform Engineer
+contact:
+  email: ada@example.com
+  phone: "+1 555 0100"
+  location: Berlin, Germany
+  website: https://ada.example
+links:
+  - label: GitHub
+    url: https://github.com/ada
+summary: >
+  Platform engineer focused on reliable delivery.
+  Likes small tools and boring infrastructure.
+experience:
+  - company: Acme
+    role: Senior Engineer
+    location: Remote
+    start: 2021-02
+    end: Present
+    bullets:
+      - Cut deploy time from 30 minutes to 4 minutes by parallelizing the TypeScript build.
+      - Led 5 engineers through a zero-downtime Postgres migration.
+      - Cut cold starts by 60% by containerizing the service with Docker.
+education:
+  - institution: Example University
+    degree: MSc
+    field: Computer Science
+    start: 2014-09
+    end: 2016-06
+projects:
+  - name: tiny-queue
+    url: https://github.com/ada/tiny-queue
+    description: A small job queue.
+    bullets:
+      - Scaled the queue to 10,000 jobs per second on a single core.
+skills:
+  - category: Languages
+    items:
+      - TypeScript
+      - Go
+  - category: Tools
+    items:
+      - Docker
+      - Postgres

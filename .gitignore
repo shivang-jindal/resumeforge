@@ -1,0 +1,18 @@
+# dependencies
+node_modules/
+
+# generated output
+out/
+dist/
+coverage/
+
+# local resumes and exports
+resume.local.yml
+*.pdf
+
+# editor and OS noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log

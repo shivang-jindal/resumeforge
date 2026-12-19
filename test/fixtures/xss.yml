@@ -1,0 +1,22 @@
+name: "<script>alert('x')</script>"
+headline: '"><img src=x onerror=alert(1)>'
+contact:
+  email: "evil\" onmouseover=\"alert(1)@example.com"
+  website: "javascript:alert(1)"
+links:
+  - label: "<b>click</b>"
+    url: "javascript:alert(2)"
+summary: "<svg onload=alert(3)>"
+experience:
+  - company: "Acme & Sons <Ltd>"
+    role: "Engineer \"quoted\""
+    start: 2020-01
+    end: 2021-01
+    bullets:
+      - "<script>alert(4)</script>"
+education:
+projects:
+  - name: "<iframe src=javascript:alert(5)>"
+    url: "data:text/html,<script>alert(6)</script>"
+skills:
+  - "<img src=x onerror=alert(7)>"

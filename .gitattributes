@@ -1,0 +1,2 @@
+# Keep LF in the repository and in checkouts, regardless of platform.
+* text=auto eol=lf

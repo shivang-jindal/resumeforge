@@ -1,0 +1,36 @@
+{
+  "name": "resumeforge",
+  "version": "0.1.0",
+  "description": "ATS-friendly resumes from plain text: YAML-lite or JSON in, print-ready HTML, Markdown and normalized JSON out.",
+  "type": "module",
+  "bin": {
+    "resumeforge": "src/cli.ts"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node src/cli.ts"
+  },
+  "keywords": [
+    "resume",
+    "cv",
+    "ats",
+    "yaml",
+    "cli",
+    "html",
+    "pdf",
+    "typescript"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shivang-jindal/resumeforge.git"
+  },
+  "license": "MIT"
+}

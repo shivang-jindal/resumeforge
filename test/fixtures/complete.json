@@ -1,0 +1,36 @@
+{
+  "name": "Sam Example",
+  "headline": "Data Engineer",
+  "contact": {
+    "email": "sam@example.com",
+    "phone": "+1 555 0123",
+    "location": "Toronto, Canada"
+  },
+  "links": ["https://github.com/sam"],
+  "summary": "Data engineer who likes clear schemas and small pipelines.",
+  "experience": [
+    {
+      "company": "Northwind",
+      "role": "Data Engineer",
+      "start": "2019-05",
+      "end": "2021-08",
+      "bullets": [
+        "Built 12 batch pipelines that process 400 GB per day.",
+        "Reduced warehouse cost by 28% by pruning unused tables."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Example College",
+      "degree": "BSc",
+      "field": "Statistics",
+      "start": "2013-09",
+      "end": "2017-06"
+    }
+  ],
+  "skills": {
+    "Languages": ["Python", "SQL"],
+    "Tools": ["Airflow", "BigQuery"]
+  }
+}
