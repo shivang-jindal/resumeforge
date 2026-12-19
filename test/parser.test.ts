@@ -78,6 +78,11 @@ test("parses CRLF input and strips a BOM", () => {
   });
 });
 
+test("blank lines containing tabs are blank, not indentation errors", () => {
+  assert.deepEqual(parseYamlLite("a: 1\n\t\nb: 2\n"), { a: 1, b: 2 });
+  assert.throws(() => parseYamlLite("a: 1\n\tb: 2\n"), /tabs are not allowed/);
+});
+
 test("supports document markers", () => {
   assert.deepEqual(parseYamlLite("---\nname: Ada\n...\n"), { name: "Ada" });
 });

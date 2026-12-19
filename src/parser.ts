@@ -52,7 +52,8 @@ function splitLines(source: string): Line[] {
   const withoutBom = source.startsWith("\uFEFF") ? source.slice(1) : source;
   return withoutBom.split(/\r\n|\n|\r/).map((raw, index) => {
     const leading = /^[ \t]*/.exec(raw)?.[0] ?? "";
-    if (leading.includes("\t")) {
+    // A blank line is blank whatever it contains; tabs only matter as indentation.
+    if (raw.trim() !== "" && leading.includes("\t")) {
       throw new ParseError("tabs are not allowed for indentation; use spaces", index + 1);
     }
     return {
