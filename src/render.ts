@@ -13,6 +13,10 @@ import { themeCss } from "./themes.ts";
 export interface RenderOptions {
   theme: ThemeName;
   accent: string;
+  /** Extra CSS appended after the built-in theme (a custom theme file). */
+  extraCss?: string;
+  /** Label for the extra CSS block, shown as a comment. */
+  extraCssName?: string;
 }
 
 function section(title: string, body: string): string {
@@ -149,7 +153,11 @@ function renderSkills(groups: readonly SkillGroup[]): string {
 
 /** Standalone HTML document with inline print CSS. No scripts, ever. */
 export function renderHtml(resume: Resume, options: RenderOptions): string {
-  const css = themeCss(options.theme, options.accent);
+  const custom =
+    options.extraCss === undefined
+      ? ""
+      : `\n/* custom theme${options.extraCssName ? `: ${options.extraCssName.replace(/\*\//g, "")}` : ""} */\n${options.extraCss}\n`;
+  const css = `${themeCss(options.theme, options.accent)}${custom}`;
   const title = `${resume.name === "" ? "Resume" : resume.name} - Resume`;
   const sections = [
     section(

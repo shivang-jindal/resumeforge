@@ -39,6 +39,7 @@ test("build uses defaults", () => {
     out: "out",
     theme: "classic",
     accent: "#1f4e79",
+    themeFile: undefined,
   });
 });
 
@@ -60,6 +61,7 @@ test("build accepts out, theme and accent", () => {
       out: "dist",
       theme: "modern",
       accent: "#abc",
+      themeFile: undefined,
     },
   );
 });

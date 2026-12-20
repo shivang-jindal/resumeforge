@@ -17,6 +17,7 @@ import { ParseError, parseResumeSource } from "./parser.ts";
 import { renderHtml, renderJson, renderMarkdown, renderText } from "./render.ts";
 import { SAMPLE_RESUME } from "./sample.ts";
 import { formatScore, scoreResume } from "./score.ts";
+import { parseThemeFile, type ThemeFile } from "./theme-file.ts";
 import { validateResume } from "./validate.ts";
 import { VERSION } from "./version.ts";
 
@@ -74,7 +75,24 @@ function runBuild(command: Extract<Command, { kind: "build" }>, io: CliIo): numb
   const { resume, issues } = loadResume(command.input, io);
   printIssues(issues, io);
 
-  const html = renderHtml(resume, { theme: command.theme, accent: command.accent });
+  let themeFile: ThemeFile | undefined;
+  if (command.themeFile !== undefined) {
+    let source: string;
+    try {
+      source = io.readFile(command.themeFile);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      throw new UsageError(`cannot read theme file "${command.themeFile}": ${message}`);
+    }
+    themeFile = parseThemeFile(source, command.themeFile);
+  }
+
+  const html = renderHtml(resume, {
+    theme: command.theme,
+    accent: command.accent,
+    extraCss: themeFile?.css,
+    extraCssName: themeFile?.name,
+  });
   const markdown = renderMarkdown(resume);
   const text = renderText(resume);
   const json = renderJson(resume);

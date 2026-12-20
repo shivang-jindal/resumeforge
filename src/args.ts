@@ -12,7 +12,7 @@ export type Command =
   | { kind: "help" }
   | { kind: "version" }
   | { kind: "sample"; path: string; force: boolean }
-  | { kind: "build"; input: string; out: string; theme: ThemeName; accent: string }
+  | { kind: "build"; input: string; out: string; theme: ThemeName; accent: string; themeFile?: string }
   | { kind: "check"; input: string }
   | { kind: "score"; input: string };
 
@@ -36,6 +36,7 @@ Options:
   --out <dir>        build: output directory (default: out)
   --theme <name>     build: classic | compact | modern (default: classic)
   --accent <#hex>    build: accent colour, 3 or 6 hex digits (default: #1f4e79)
+  --theme-file <f>   build: JSON file with extra CSS ({ "name": "...", "css": "..." })
   --force            sample: overwrite an existing file
   -h, --help         show this help
   -v, --version      show the version
@@ -81,11 +82,12 @@ function parseBuild(rest: readonly string[]): Command {
   let out = "out";
   let theme: ThemeName = DEFAULT_THEME;
   let accent = DEFAULT_ACCENT;
+  let themeFile: string | undefined;
   const seen = new Set<string>();
 
   for (let index = 0; index < rest.length; index += 1) {
     const arg = rest[index]!;
-    if (arg === "--out" || arg === "--theme" || arg === "--accent") {
+    if (arg === "--out" || arg === "--theme" || arg === "--accent" || arg === "--theme-file") {
       if (seen.has(arg)) throw new UsageError(`duplicate option ${arg}`);
       seen.add(arg);
       const value = takeValue(rest, index, arg);
@@ -97,6 +99,8 @@ function parseBuild(rest: readonly string[]): Command {
           throw new UsageError(`unknown theme "${value}"; choose classic, compact or modern`);
         }
         theme = value;
+      } else if (arg === "--theme-file") {
+        themeFile = value;
       } else {
         accent = normalizeAccent(value);
       }
@@ -112,7 +116,7 @@ function parseBuild(rest: readonly string[]): Command {
   if (input === "") {
     throw new UsageError("build needs a resume file, e.g. resumeforge build resume.yml");
   }
-  return { kind: "build", input, out, theme, accent };
+  return { kind: "build", input, out, theme, accent, themeFile };
 }
 
 function parseSingle(kind: "check" | "score", rest: readonly string[]): Command {

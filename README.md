@@ -41,7 +41,7 @@ no JavaScript.
 ## CLI
 
 ```
-resumeforge build <resume.yml|resume.json> [--out out/] [--theme classic|compact|modern] [--accent #hex]
+resumeforge build <resume.yml|resume.json> [--out out/] [--theme classic|compact|modern] [--accent #hex] [--theme-file theme.json]
 resumeforge check <resume.yml|resume.json>
 resumeforge score <resume.yml|resume.json>
 resumeforge --sample [path] [--force]
@@ -52,7 +52,7 @@ resumeforge --version
 - `build` renders `index.html`, `resume.md`, `resume.txt` and `resume.json` into `--out`
   (default `out`). `resume.txt` is a markup-free plain-text version for ATS forms
   that only accept pasted text. `--theme` picks the stylesheet, `--accent` sets the
-  accent colour (3 or 6 hex digits).
+  accent colour (3 or 6 hex digits), and `--theme-file` appends your own CSS.
 - `check` validates the file and prints errors and warnings. Exit code 1 when
   there are errors, 0 otherwise.
 - `score` prints an explained ATS-readiness score. It always exits 0 unless the
@@ -196,6 +196,25 @@ Wrote out/resume.json
 
 All three are single-column by design. Multi-column layouts are the most common
 way a resume becomes unreadable to an ATS.
+
+### Custom theme files
+
+`--theme-file <file.json>` layers your own CSS on top of any built-in theme:
+
+```json
+{
+  "name": "Acme serif",
+  "css": ".header h1 { letter-spacing: 2px; }\nh2 { border-bottom-color: #b45309; }"
+}
+```
+
+- `css` (required) is appended after the built-in stylesheet, so it can override anything.
+- `name` (optional) labels the block in a CSS comment and in the output.
+- Unknown keys, empty CSS and a literal `</style` are rejected with a clear error.
+
+```sh
+resumeforge build resume.yml --theme modern --theme-file acme.json
+```
 
 ## Limits
 
